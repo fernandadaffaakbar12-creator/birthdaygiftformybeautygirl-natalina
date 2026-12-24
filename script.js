@@ -175,7 +175,7 @@
         const pinPopupClose = document.getElementById('pin-popup-close');
 
         // DEFAULT PIN: Silakan ubah angka ini jika ingin PIN lain
-        const SECRET_PIN = "170726";
+        const SECRET_PIN = "1102";
 
         let pinAttempt = 0;
         let popupTimeout = null;
@@ -442,6 +442,167 @@ document.addEventListener("DOMContentLoaded", function () {
         el.setAttribute('data-teks', el.innerHTML);
         el.innerHTML = '';
     });
+});
+
+// ==========================================
+// 1B. KEEPSAKE FAVORITES (3 KARTU SCRAPBOOK INTERAKTIF)
+// ==========================================
+document.addEventListener("DOMContentLoaded", function () {
+    const deck = document.getElementById('keepsake-deck');
+    if (!deck) return;
+
+    const cards = Array.from(deck.querySelectorAll('.keepsake-card'));
+    const dots = Array.from(document.querySelectorAll('.keepsake-dot'));
+    const prevBtn = document.getElementById('keepsake-prev');
+    const nextBtn = document.getElementById('keepsake-next');
+    const hintEl = document.getElementById('keepsake-hint');
+    const modal = document.getElementById('image-modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalIframe = document.getElementById('modal-iframe');
+    const modalCaption = document.getElementById('modal-caption');
+
+    const total = cards.length;
+    let activeIndex = 1; // Mulai dari kartu tengah
+    const isMobileDeck = () => window.matchMedia('(max-width: 600px)').matches;
+
+    function updateHint() {
+        if (!hintEl) return;
+        const anyFlipped = cards.some(c => c.classList.contains('is-flipped'));
+        if (isMobileDeck()) {
+            hintEl.textContent = anyFlipped
+                ? 'ketuk kartu untuk balik ke foto'
+                : 'geser atau ketuk kartu untuk melihat catatan';
+        } else {
+            hintEl.textContent = anyFlipped
+                ? 'ketuk lagi untuk menutup catatan'
+                : 'ketuk kartu untuk melihat catatannya';
+        }
+    }
+
+    function applyDeckPositions() {
+        const leftIndex = (activeIndex - 1 + total) % total;
+        const rightIndex = (activeIndex + 1) % total;
+
+        cards.forEach((card, idx) => {
+            card.classList.remove('pos-left', 'pos-center', 'pos-right', 'is-active');
+            if (idx === activeIndex) {
+                card.classList.add('pos-center', 'is-active');
+            } else if (idx === leftIndex) {
+                card.classList.add('pos-left');
+                if (isMobileDeck()) card.classList.remove('is-flipped');
+            } else if (idx === rightIndex) {
+                card.classList.add('pos-right');
+                if (isMobileDeck()) card.classList.remove('is-flipped');
+            }
+        });
+
+        dots.forEach((dot, idx) => {
+            dot.classList.toggle('is-active', idx === activeIndex);
+        });
+
+        updateHint();
+    }
+
+    function goToCard(newIndex) {
+        activeIndex = (newIndex + total) % total;
+        applyDeckPositions();
+    }
+
+    // Interaksi klik & keyboard pada tiap kartu
+    cards.forEach((card, idx) => {
+        card.addEventListener('click', function (e) {
+            if (e.target.closest('[data-zoom-card]')) return;
+
+            if (isMobileDeck() && idx !== activeIndex) {
+                goToCard(idx);
+                return;
+            }
+
+            const willFlip = !card.classList.contains('is-flipped');
+            // Reset tilt saat flip supaya putaran bersih
+            card.style.setProperty('--tilt-x', '0deg');
+            card.style.setProperty('--tilt-y', '0deg');
+            card.classList.toggle('is-flipped', willFlip);
+            activeIndex = idx;
+            applyDeckPositions();
+            if (willFlip) card.classList.add('is-flipped');
+            updateHint();
+        });
+
+        card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                card.click();
+            }
+        });
+
+        // Micro-tilt lembut khusus desktop pointer saat hover
+        card.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse' || isMobileDeck()) return;
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            const maxTilt = 7;
+            card.style.setProperty('--tilt-x', (-py * maxTilt).toFixed(2) + 'deg');
+            card.style.setProperty('--tilt-y', (px * maxTilt).toFixed(2) + 'deg');
+        });
+
+        card.addEventListener('pointerleave', function () {
+            card.style.setProperty('--tilt-x', '0deg');
+            card.style.setProperty('--tilt-y', '0deg');
+        });
+
+        // Tombol "lihat foto" di belakang kartu membuka lightbox tanpa membalik kartu
+        const zoomBtn = card.querySelector('[data-zoom-card]');
+        if (zoomBtn) {
+            zoomBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (!modal || !modalImg) return;
+                if (modalIframe) {
+                    modalIframe.style.display = 'none';
+                    modalIframe.src = '';
+                }
+                modalImg.style.display = 'block';
+                modalImg.src = card.getAttribute('data-img') || card.querySelector('img').src;
+                modalImg.style.aspectRatio = '3 / 4';
+                if (modalCaption) {
+                    modalCaption.innerText = card.getAttribute('data-caption') || '';
+                }
+                modal.classList.add('show-modal');
+            });
+        }
+    });
+
+    // Navigasi tombol & indikator titik (mobile deck)
+    if (prevBtn) prevBtn.addEventListener('click', () => goToCard(activeIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goToCard(activeIndex + 1));
+    dots.forEach((dot, idx) => dot.addEventListener('click', () => goToCard(idx)));
+
+    // Dukungan swipe kiri/kanan pada layar sentuh (mobile deck)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isSwiping = false;
+
+    deck.addEventListener('touchstart', function (e) {
+        if (!isMobileDeck()) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isSwiping = true;
+    }, { passive: true });
+
+    deck.addEventListener('touchend', function (e) {
+        if (!isSwiping || !isMobileDeck()) return;
+        isSwiping = false;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) goToCard(activeIndex + 1);
+            else goToCard(activeIndex - 1);
+        }
+    }, { passive: true });
+
+    window.addEventListener('resize', updateHint);
+    applyDeckPositions();
 });
 
 // Fungsi Menutup Layar & Mematikan Lagu

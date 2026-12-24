@@ -456,108 +456,453 @@ body {
 }
 
 /* =========================================
-   KAROUSEL 3D (Slide 3 - Tentangmu)
+   KEEPSAKE FAVORITES — 3 KARTU SCRAPBOOK INTERAKTIF
 ========================================= */
-.solar-system {
-    position: relative;
-    width: 100%;
-    height: 550px;
-    /* Ditinggikan agar muat kartu yang membesar */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    perspective: 1500px;
-    /* Diperbesar agar efek 3D tetap proporsional */
-    overflow: visible;
-    margin-top: 20px;
+.favorites-section {
+    max-width: 820px;
 }
 
-/* Lintasan Orbit yang Berputar */
-.orbit-track {
-    position: absolute;
-    width: 220px;
-    /* Lebar foto DIPERBESAR (sebelumnya 180px) */
-    height: 330px;
-    /* Tinggi foto DIPERBESAR (sebelumnya 270px) */
+.favorites-header {
+    margin-bottom: 34px;
+}
+
+.favorites-eyebrow {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(251, 245, 238, 0.58);
+    margin-bottom: 10px;
+}
+
+.favorites-title {
+    line-height: 0.86;
+    margin-bottom: 0;
+}
+
+.favorites-title-main {
+    display: block;
+    font-size: 1.9em;
+    color: #ffd1dc;
+}
+
+.favorites-title-sub {
+    display: block;
+    font-size: 1.05em;
+    color: rgba(255, 255, 255, 0.92);
+    transform: translateX(28px);
+    margin-top: 2px;
+}
+
+.keepsake-stage {
+    position: relative;
+    width: 100%;
+    padding-top: 18px;
+}
+
+.keepsake-deck {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: center;
+    justify-items: center;
+    padding: 16px 6px 26px;
+    perspective: 1400px;
+}
+
+.keepsake-card {
+    --base-rot: 0deg;
+    --base-y: 0px;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --lift-y: 0px;
+    --card-scale: 1;
+    position: relative;
+    width: 100%;
+    max-width: 218px;
+    aspect-ratio: 3 / 4.25;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    transform-origin: center 70%;
     transform-style: preserve-3d;
-    animation: spin-orbit 25s linear infinite;
+    transform: translate3d(0, calc(var(--base-y) + var(--lift-y)), 0)
+        rotate(var(--base-rot))
+        rotateX(var(--tilt-x))
+        rotateY(var(--tilt-y))
+        scale(var(--card-scale));
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        filter 0.45s ease;
+    will-change: transform;
+}
+
+.keepsake-card[data-index="0"] {
+    --base-rot: -4.5deg;
+    --base-y: 14px;
     z-index: 1;
 }
 
-.orbit-track:hover {
-    animation-play-state: paused;
+.keepsake-card[data-index="1"] {
+    --base-rot: 0.4deg;
+    --base-y: -8px;
+    z-index: 3;
 }
 
-@keyframes spin-orbit {
-    0% {
-        transform: rotateY(0deg);
+.keepsake-card[data-index="2"] {
+    --base-rot: 4.5deg;
+    --base-y: 16px;
+    z-index: 2;
+}
+
+/* Desktop hover fokus */
+@media (hover: hover) and (pointer: fine) {
+    .keepsake-deck:hover .keepsake-card:not(:hover):not(.is-flipped) {
+        opacity: 0.72;
+        filter: saturate(0.85);
+        --card-scale: 0.96;
     }
 
-    100% {
-        transform: rotateY(-360deg);
+    .keepsake-card:hover {
+        --base-rot: 0deg;
+        --lift-y: -14px;
+        --card-scale: 1.045;
+        z-index: 10;
     }
 }
 
-/* Desain Bingkai Foto (Planet) */
-.planet-card {
-    position: absolute;
-    top: 0;
-    left: 0;
+.keepsake-card.is-active {
+    z-index: 6;
+}
+
+.keepsake-card.is-flipped {
+    --base-rot: 0deg;
+    --lift-y: -10px;
+    z-index: 12;
+}
+
+.keepsake-card:focus-visible .keepsake-face {
+    outline: 2px solid #ffd1dc;
+    outline-offset: 4px;
+}
+
+/* Wadah flip 3D */
+.keepsake-card-inner {
+    position: relative;
     width: 100%;
     height: 100%;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 15px;
-    padding: 15px;
+    transform-style: preserve-3d;
+    transition: transform 0.72s cubic-bezier(0.24, 0.9, 0.28, 1);
+}
+
+.keepsake-card.is-flipped .keepsake-card-inner {
+    transform: rotateY(180deg);
+}
+
+.keepsake-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 6px;
+}
+
+/* Depan: cetak foto kertas katun hangat (tanpa glassmorphism neon) */
+.keepsake-front {
+    background: linear-gradient(175deg, #fbf7f1 0%, #f3ece2 100%);
+    padding: 11px 11px 15px;
     display: flex;
     flex-direction: column;
+    gap: 11px;
+    box-shadow:
+        0 18px 34px rgba(2, 1, 17, 0.52),
+        0 3px 8px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+/* Plester washi di atas kartu */
+.washi-tape {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 62px;
+    height: 19px;
+    transform: translateX(-50%) rotate(-2deg);
+    border-radius: 1px;
+    opacity: 0.88;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+    pointer-events: none;
+    z-index: 4;
+}
+
+.tape-peach {
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(244, 194, 172, 0.88),
+        rgba(244, 194, 172, 0.88) 5px,
+        rgba(250, 214, 198, 0.88) 5px,
+        rgba(250, 214, 198, 0.88) 10px
+    );
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+.tape-blush {
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(242, 184, 198, 0.86),
+        rgba(242, 184, 198, 0.86) 6px,
+        rgba(250, 210, 220, 0.86) 6px,
+        rgba(250, 210, 220, 0.86) 12px
+    );
+    transform: translateX(-50%) rotate(2.5deg);
+}
+
+.tape-cream {
+    background: rgba(232, 223, 206, 0.88);
+    border-top: 1px dashed rgba(155, 136, 114, 0.35);
+    border-bottom: 1px dashed rgba(155, 136, 114, 0.35);
+    transform: translateX(-50%) rotate(-1.5deg);
+}
+
+.keepsake-photo-frame {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #1a151b;
+    box-shadow: inset 0 0 0 1px rgba(45, 32, 36, 0.08);
+}
+
+.keepsake-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    filter: contrast(1.02) saturate(1.03);
+}
+
+.keepsake-card:hover .keepsake-photo-frame img {
+    transform: scale(1.05);
+}
+
+.keepsake-index {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #fff9f3;
+    background: rgba(24, 18, 28, 0.56);
+    padding: 3px 6px;
+    border-radius: 2px;
+}
+
+.keepsake-front-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px;
+}
+
+.keepsake-tag {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #3a2b30;
+    text-align: left;
+}
+
+.keepsake-flip-cue {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 400;
+    color: #a36a7c;
+    white-space: nowrap;
+    opacity: 0.85;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.keepsake-card:hover .keepsake-flip-cue {
+    opacity: 1;
+    transform: translateX(1px);
+}
+
+/* Belakang: catatan tangan di balik cetak foto */
+.keepsake-back {
+    transform: rotateY(180deg);
+    background: #f8f1e7;
+    padding: 12px;
+    box-shadow:
+        0 18px 34px rgba(2, 1, 17, 0.52),
+        0 3px 8px rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.keepsake-paper {
+    height: 100%;
+    width: 100%;
+    padding: 16px 13px 12px;
+    border: 1px dashed rgba(154, 114, 124, 0.38);
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 25px,
+        rgba(154, 114, 124, 0.1) 26px
+    );
+}
+
+.paper-stamp {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9e6577;
+    border-bottom: 1px solid rgba(158, 101, 119, 0.35);
+    padding-bottom: 4px;
+}
+
+.paper-answer.aesthetic-font {
+    font-size: 1.95rem;
+    line-height: 1.02;
+    color: #2d1f25;
+    text-shadow: none;
+    margin: 6px 0 2px;
+    word-break: break-word;
+}
+
+.paper-rule {
+    width: 34px;
+    height: 1.5px;
+    background: #d89cae;
+    border-radius: 2px;
+}
+
+.paper-note {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.48;
+    font-weight: 400;
+    color: #544048;
+    margin: 0;
+    padding: 0 2px;
+}
+
+.paper-actions {
+    width: 100%;
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
-    transition: border-color 0.3s, box-shadow 0.3s;
+    padding-top: 8px;
+    border-top: 1px solid rgba(154, 114, 124, 0.22);
+}
+
+.paper-zoom-btn {
+    background: transparent;
+    border: 1px solid rgba(140, 82, 101, 0.45);
+    color: #6b3b4b;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 4px 8px;
+    border-radius: 3px;
     cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
-.planet-card:hover {
-    border-color: #ffb6c1;
-    box-shadow: 0 0 25px #ffb6c1;
+.paper-zoom-btn:hover {
+    background: #6b3b4b;
+    border-color: #6b3b4b;
+    color: #fffaf4;
 }
 
-.planet-card img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 10px;
-    border: 2px solid rgba(255, 255, 255, 0.5);
+.paper-back-cue {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.64rem;
+    color: #8f6b76;
 }
 
-.planet-caption {
-    font-size: 0.85rem;
-    font-weight: 500;
-    font-style: italic;
-    color: #ffffff;
-    line-height: 1.2;
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+/* Navigasi & counter minimal (desktop tersembunyi karena 3 kartu sudah tampil berdampingan) */
+.keepsake-controls {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 10px;
 }
 
-/* Jarak Orbit untuk 4 kartu agar saling berdekatan namun tetap nyaman dilihat */
-.item1 {
-    transform: rotateY(0deg) translateZ(170px);
+.keepsake-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(251, 245, 238, 0.3);
+    background: rgba(251, 245, 238, 0.06);
+    color: #fbf5ee;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
 }
 
-.item2 {
-    transform: rotateY(90deg) translateZ(170px);
+.keepsake-nav-btn:hover {
+    background: rgba(251, 245, 238, 0.16);
+    border-color: rgba(255, 209, 220, 0.7);
 }
 
-.item3 {
-    transform: rotateY(180deg) translateZ(170px);
+.keepsake-nav-btn:active {
+    transform: scale(0.92);
 }
 
-.item4 {
-    transform: rotateY(270deg) translateZ(170px);
+.keepsake-progress {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.keepsake-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 99px;
+    background: rgba(251, 245, 238, 0.28);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.keepsake-dot.is-active {
+    width: 22px;
+    background: #ffd1dc;
+}
+
+.keepsake-hint {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: rgba(251, 245, 238, 0.62);
+    margin-top: 12px;
+    transition: opacity 0.35s ease;
 }
 
 /* =========================================
@@ -1054,37 +1399,72 @@ body {
 @media (max-width: 600px) {
 
     /* =========================================
-       PENYESUAIAN MOBILE UNTUK KAROUSEL 3D
+       PENYESUAIAN MOBILE UNTUK KEEPSAKE DECK (3 KARTU)
     ========================================= */
-    .solar-system {
-        height: 450px;
+    .favorites-header {
+        margin-bottom: 24px;
     }
 
-    .orbit-track {
-        width: 180px;
-        /* Ukuran HP juga ikut diperbesar */
-        height: 270px;
+    .favorites-title-sub {
+        transform: translateX(18px);
     }
 
-    .planet-caption {
-        font-size: 0.95rem;
+    .keepsake-deck {
+        display: block;
+        position: relative;
+        height: 332px;
+        padding: 14px 0 8px;
+        touch-action: pan-y;
     }
 
-    /* Menyesuaikan jarak orbit di HP untuk 4 kartu */
-    .item1 {
-        transform: rotateY(0deg) translateZ(140px);
+    .keepsake-card {
+        position: absolute;
+        top: 22px;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        width: 214px;
+        max-width: 72vw;
+        aspect-ratio: 3 / 4.2;
     }
 
-    .item2 {
-        transform: rotateY(90deg) translateZ(140px);
+    .keepsake-card.pos-center {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+        z-index: 6;
+        filter: none;
     }
 
-    .item3 {
-        transform: rotateY(180deg) translateZ(140px);
+    .keepsake-card.pos-left {
+        transform: translate3d(-42%, 14px, 0) rotate(-7deg) scale(0.84);
+        opacity: 0.72;
+        z-index: 2;
+        filter: brightness(0.88) saturate(0.86);
     }
 
-    .item4 {
-        transform: rotateY(270deg) translateZ(140px);
+    .keepsake-card.pos-right {
+        transform: translate3d(42%, 14px, 0) rotate(7deg) scale(0.84);
+        opacity: 0.72;
+        z-index: 2;
+        filter: brightness(0.88) saturate(0.86);
+    }
+
+    .keepsake-card.pos-center.is-flipped {
+        transform: translate3d(0, -4px, 0) rotate(0deg) scale(1.02);
+        z-index: 10;
+    }
+
+    .keepsake-controls {
+        display: flex;
+    }
+
+    .keepsake-hint {
+        font-size: 0.74rem;
+        margin-top: 14px;
+    }
+
+    .paper-answer.aesthetic-font {
+        font-size: 1.85rem;
     }
 
     #main-content {

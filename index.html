@@ -5,15 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Happy Birthday My Love, Pricilia Desmarani!</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <title>Happy Birthday My Love, Natalina!</title>
+    <link rel="stylesheet" href="style.css?v=5">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@300;400;600&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
     <audio id="bg-music" loop>
-        <source src="audio/Westlife - My Love Lyrics.mp3" type="audio/mpeg">
+        <source src="audio/Nadhif Basalamah - penjaga hati Lirik.mp3" type="audio/mpeg">
     </audio>
 
     <div id="music-popup" class="music-popup">
@@ -21,9 +21,9 @@
         <img src="img/2.jpeg" alt="Album Cover" class="album-cover">
         <div class="music-info">
             <div class="marquee-wrapper">
-                <p class="song-title">My Love</p>
+                <p class="song-title">Penjaga Hati</p>
             </div>
-            <p class="artist-name">Westlife</p>
+            <p class="artist-name">Nadhif Basalamah</p>
         </div>
         <button id="play-pause-btn" class="play-pause-btn" onclick="toggleMusic()">
             <!-- SVG Pause Icon -->
@@ -89,10 +89,9 @@
     <div id="pin-screen" style="display: none;">
         <div class="pin-container glass-panel">
             <h2>Enter PIN</h2>
-            <p style="margin-bottom: 2px;">passwordnya tanggal + bulan + tahun jadian kita yaa.</p>
+            <p style="margin-bottom: 2px;">passwordnya tanggal + bulan jadian kita yaa.</p>
             <p style="margin-top: 0;">(gamungkin lupa dong)</p>
-            <input type="password" id="pin-input" maxlength="6" placeholder="******" inputmode="numeric"
-                pattern="[0-9]*">
+            <input type="password" id="pin-input" maxlength="4" placeholder="****" inputmode="numeric" pattern="[0-9]*">
         </div>
     </div>
 
@@ -119,7 +118,7 @@
             <h1 class="aesthetic-font fade-in-text">Happy Birthday,<br>My Everything</h1>
             <p class="aesthetic-font fade-in-text"
                 style="font-size: 1.3rem; color: #ffffff; margin-top: -5px; margin-bottom: 10px; letter-spacing: 2px;">-
-                Pricilia Desmarani -</p>
+                Natalina -</p>
             <img src="img/foto-pacar.png" alt="Foto Pacar" class="birthday-photo fade-in-text">
             <p class="typing-text">Hari ini adalah hari yang paling spesial karena di hari ini, semesta membawa kamu ke
                 dunia.</p>
@@ -254,7 +253,7 @@
                     <div class="scroll-unroll-inner">
                         <div class="letter-paper-content">
                             <div class="letter-top-ornament">✦ ♡ ✦</div>
-                            <p class="letter-salutation">Dear my favorite person, Pricilia Desmarani ♡</p>
+                            <p class="letter-salutation">Dear my love, Natalina ♡</p>
 
                             <p class="letter-paragraph">
                                 Hai sayang, <em>happy birthday once again</em>. Jujur waktu nulis surat kecil ini, aku
@@ -308,7 +307,7 @@
 
                             <div class="letter-signoff">
                                 <span class="signoff-label">With all my love,</span>
-                                <span class="signoff-name">Thoufan Hidayatullah</span>
+                                <span class="signoff-name">Daniel</span>
                             </div>
                         </div>
                     </div>
@@ -326,42 +325,134 @@
             </div>
         </section>
 
-        <section class="slide photo-panel show-on-scroll">
-            <h2 class="aesthetic-font"
-                style="line-height: 0.8; margin-bottom: -15px; position: relative; top: 15px; color: #ffb6c1;">
-                <span style="font-size: 2em; display: block;">The little things</span>
-                <span
-                    style="font-size: 1.2em; display: block; opacity: 0.9; transform: translateX(40px); color: #ffffff;">i
-                    know about
-                    you</span>
-            </h2>
+        <section class="slide photo-panel favorites-section show-on-scroll">
+            <div class="favorites-header">
+                <p class="favorites-eyebrow">little notes · 03 things</p>
+                <h2 class="aesthetic-font favorites-title">
+                    <span class="favorites-title-main">The little things</span>
+                    <span class="favorites-title-sub">i know about you</span>
+                </h2>
+            </div>
 
-            <div class="solar-system">
-                <div class="orbit-track">
+            <div class="keepsake-stage" id="keepsake-stage" aria-label="Tiga hal favorit">
+                <div class="keepsake-deck" id="keepsake-deck">
 
-                    <div class="planet-card item1" data-caption="Dimsum Mentai">
-                        <img src="img/favorite-food.jpg" alt="Food">
-                        <p class="planet-caption">Your favorite food</p>
-                    </div>
+                    <!-- Card 1: Food -->
+                    <article class="keepsake-card" data-index="0" data-caption="Dimsum" data-img="img/favorite-food.jpg"
+                        tabindex="0" role="button" aria-label="Kartu favorite food, ketuk untuk balik">
+                        <div class="keepsake-card-inner">
+                            <div class="keepsake-face keepsake-front">
+                                <span class="washi-tape tape-peach" aria-hidden="true"></span>
+                                <div class="keepsake-photo-frame">
+                                    <img src="img/favorite-food.jpg" alt="Dimsum Mentai">
+                                    <span class="keepsake-index">01</span>
+                                </div>
+                                <div class="keepsake-front-meta">
+                                    <span class="keepsake-tag">favorite food</span>
+                                    <span class="keepsake-flip-cue">ketuk ↻</span>
+                                </div>
+                            </div>
+                            <div class="keepsake-face keepsake-back">
+                                <span class="washi-tape tape-peach" aria-hidden="true"></span>
+                                <div class="keepsake-paper">
+                                    <span class="paper-stamp">01 · Food</span>
+                                    <p class="paper-answer aesthetic-font">Dimsum</p>
+                                    <span class="paper-rule" aria-hidden="true"></span>
+                                    <p class="paper-note">Menu yang hampir selalu bikin mood kamu langsung naik.</p>
+                                    <div class="paper-actions">
+                                        <button type="button" class="paper-zoom-btn" data-zoom-card>lihat foto</button>
+                                        <span class="paper-back-cue">balik ↺</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-                    <div class="planet-card item2" data-caption="Stawberry">
-                        <img src="img/favorite-drink.jpg" alt="Drink">
-                        <p class="planet-caption">Your favorite drink</p>
-                    </div>
+                    <!-- Card 2: Drink -->
+                    <article class="keepsake-card is-active" data-index="1" data-caption="Matcha"
+                        data-img="img/favorite-drink.jpg" tabindex="0" role="button"
+                        aria-label="Kartu favorite drink, ketuk untuk balik">
+                        <div class="keepsake-card-inner">
+                            <div class="keepsake-face keepsake-front">
+                                <span class="washi-tape tape-blush" aria-hidden="true"></span>
+                                <div class="keepsake-photo-frame">
+                                    <img src="img/favorite-drink.jpg" alt="Stawberry">
+                                    <span class="keepsake-index">02</span>
+                                </div>
+                                <div class="keepsake-front-meta">
+                                    <span class="keepsake-tag">favorite drink</span>
+                                    <span class="keepsake-flip-cue">ketuk ↻</span>
+                                </div>
+                            </div>
+                            <div class="keepsake-face keepsake-back">
+                                <span class="washi-tape tape-blush" aria-hidden="true"></span>
+                                <div class="keepsake-paper">
+                                    <span class="paper-stamp">02 · Drink</span>
+                                    <p class="paper-answer aesthetic-font">Matcha</p>
+                                    <span class="paper-rule" aria-hidden="true"></span>
+                                    <p class="paper-note">Manis, segar, dan selalu jadi pilihan pertama kamu.</p>
+                                    <div class="paper-actions">
+                                        <button type="button" class="paper-zoom-btn" data-zoom-card>lihat foto</button>
+                                        <span class="paper-back-cue">balik ↺</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
-                    <div class="planet-card item3"
-                        data-embed="https://open.spotify.com/embed/track/6PqWdGIYq5xdLaa4zCZfRp?utm_source=generator&si=ed0c3fa0b064431f"
-                        data-caption="Jatuh Suka - TULUS">
-                        <img src="img/favorite-song.jpg" alt="Favorite Song">
-                        <p class="planet-caption">Your favorite song</p>
-                    </div>
-
-                    <div class="planet-card item4" data-caption="Thoufan Hidayatullah">
-                        <img src="img/favorite-person.jpeg" alt="Person">
-                        <p class="planet-caption">Your favorite person</p>
-                    </div>
+                    <!-- Card 3: Person -->
+                    <article class="keepsake-card" data-index="2" data-caption="Daniel"
+                        data-img="img/favorite-person.jpeg" tabindex="0" role="button"
+                        aria-label="Kartu favorite person, ketuk untuk balik">
+                        <div class="keepsake-card-inner">
+                            <div class="keepsake-face keepsake-front">
+                                <span class="washi-tape tape-cream" aria-hidden="true"></span>
+                                <div class="keepsake-photo-frame">
+                                    <img src="img/favorite-person.jpeg" alt="Thoufan Hidayatullah">
+                                    <span class="keepsake-index">03</span>
+                                </div>
+                                <div class="keepsake-front-meta">
+                                    <span class="keepsake-tag">favorite person</span>
+                                    <span class="keepsake-flip-cue">ketuk ↻</span>
+                                </div>
+                            </div>
+                            <div class="keepsake-face keepsake-back">
+                                <span class="washi-tape tape-cream" aria-hidden="true"></span>
+                                <div class="keepsake-paper">
+                                    <span class="paper-stamp">03 · Person</span>
+                                    <p class="paper-answer aesthetic-font">Daniel</p>
+                                    <span class="paper-rule" aria-hidden="true"></span>
+                                    <p class="paper-note">Ya orang yang lagi bikinin halaman ini buat kamu.</p>
+                                    <div class="paper-actions">
+                                        <button type="button" class="paper-zoom-btn" data-zoom-card>lihat foto</button>
+                                        <span class="paper-back-cue">balik ↺</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
                 </div>
+
+                <!-- Navigasi minimal & indikator counter -->
+                <div class="keepsake-controls">
+                    <button type="button" class="keepsake-nav-btn" id="keepsake-prev" aria-label="Kartu sebelumnya">
+                        ←
+                    </button>
+                    <div class="keepsake-progress" aria-live="polite">
+                        <button type="button" class="keepsake-dot" data-go="0"
+                            aria-label="Pilih favorite food"></button>
+                        <button type="button" class="keepsake-dot is-active" data-go="1"
+                            aria-label="Pilih favorite drink"></button>
+                        <button type="button" class="keepsake-dot" data-go="2"
+                            aria-label="Pilih favorite person"></button>
+                    </div>
+                    <button type="button" class="keepsake-nav-btn" id="keepsake-next" aria-label="Kartu berikutnya">
+                        →
+                    </button>
+                </div>
+
+                <p class="keepsake-hint" id="keepsake-hint">ketuk kartu untuk melihat catatannya</p>
             </div>
         </section>
 
@@ -444,8 +535,7 @@
             <hr style="border: 0; border-top: 1px solid rgba(255,182,193,0.3); margin-bottom: 20px;">
             <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px;">Dari orang yang paling bersyukur memilikimu,
             </p>
-            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Thoufan
-                Hidayatullah</p>
+            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Daniel</p>
 
             <!-- Tombol Tiup Lilin -->
             <button id="btn-tiup-lilin" class="btn-tiup-lilin" onclick="bukaHalamanLilin()">🎂 Tiup Lilin</button>
@@ -486,7 +576,7 @@
                                 <div class="flame-inner"></div>
                             </div>
                             <div class="candle-number-body">
-                                <span class="candle-digit">0</span>
+                                <span class="candle-digit">5</span>
                             </div>
                             <div class="candle-pick"></div>
                         </div>
@@ -610,7 +700,7 @@
         </div>
 
     </div>
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 </body>
 
 </html>
