@@ -3,7 +3,7 @@
 // ==========================================
 (function () {
     const PARTICLE_COUNT = 80;
-    const LOVE_TEXTS = ['I love you', 'pricilia', 'desmarani', 'ily', '♡', 'luv u', 'pricilia', 'desmarani'];
+    const LOVE_TEXTS = ['I love you', 'natalina', 'natalina', 'ily', '♡', 'luv u', 'natalina', 'natalina'];
 
     // Parametric heart shape formula
     function heartX(t) {
